@@ -17,6 +17,8 @@ RUN npm ci
 COPY . .
 # a brand's own static files (brands/<tenant>/public) replace the same-named files of public/
 ARG BRAND=
+# the brand decides which shop app the product links open (src/lib/server/appIds.ts)
+ENV BRAND=${BRAND}
 RUN if [ -n "$BRAND" ] && [ -d "brands/$BRAND/public" ]; then cp -r "brands/$BRAND/public/." public/; fi
 RUN npm run build
 
